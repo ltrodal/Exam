@@ -1,0 +1,813 @@
+/* Reset پایه */
+  html, body{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  font-family: 'Figtree', sans-serif;
+  background: #ffffff;
+}
+
+/* کل صفحه */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+  justify-content: space-between; /* فاصله بین چپ و راست */
+  gap: 2rem; 
+  margin:0 ;                     /* فاصله بین پنل‌ها */
+  overflow: hidden;               /* جلوگیری از scroll اضافی ;*/
+
+  display: flex;           /* قرارگیری پنل چپ و راست کنار هم */
+  gap: 1rem;               /* فاصله بین پنل‌ها */
+  align-items: stretch;     /* هر دو پنل ارتفاع مساوی */
+  width: 100%;
+  height: 100vh;           /* ارتفاع کل صفحه */
+  box-sizing: border-box;
+  padding: 1rem;           /* فاصله از لبه‌های صفحه */
+ 
+
+}
+
+.left-panel,
+.right-panel {
+    margin: 0;       /* اگه قبلاً margin داشت حذفش کن */
+}
+
+/* پنل‌ها */
+.left-panel,
+.right-panel {
+  height: 100%;
+  flex: 1;
+  min-width: 300px;
+  border-radius: 20px;
+  margin: 0;/* چون فاصله توسط padding صفحه تنظیم شده */
+  box-sizing: border-box;
+}
+
+/* ======== پنل چپ ======== */
+.left-panel {
+
+    padding: 3vh 3vw;
+    margin: 0 auto;
+
+    flex: 1.1; /* نسبت پنل نسبت به راست */
+    min-width: 320px;
+    max-width: 500px;
+    height: auto; /* به جای 100% که باعث بریدن میشه */
+    background: linear-gradient(180deg, rgba(70,95,241,0.37) 0%, #465FF1 100%), 
+                url('images/d71a1f0106b82a54e324dce1346501dcbea0e315.jpg') no-repeat center;
+    background-size: cover;
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+
+    padding: 2rem; /* فاصله از همه طرف یکسان */
+    margin: 2rem;  /* فاصله از کانتینر یکسان */
+    border-radius: 16px;
+    box-sizing: border-box;
+
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+.left-panel .top-text,
+.left-panel .top-text * {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.left-panel .top-text{ margin-top:  2.5rem;}
+/* هدر بالا */
+.left-panel .top-text h1 {
+     padding-left: 0.05rem;
+    padding-right: 0.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    font-weight: 900; /* فیگما */
+    font-size: clamp(21px, 2.3vw, 40px);
+    line-height: 1.05;
+    margin-bottom: 0.2rem;
+}
+
+
+/* متن پایین هدر */
+/* زیرنویس زیر Welcome */
+.left-panel .top-text p {
+    font-family: 'Figtree', sans-serif;
+    font-size: clamp(12px, 1.2vw, 18px);   /* کوچک‌تر از h1 */
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    
+    margin-top: 0.1rem;   /* فاصله کم از Welcome */
+    margin-bottom: 0.6rem;
+
+    word-break: break-word;   /* نصف نشه */
+    text-align: center;
+    white-space: nowrap;
+}
+
+.left-panel .bottom-text {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* محتوای داخل بالا قرار گیرد */
+    margin: 0;    /* حذف margin اضافی */
+    padding: 0;   /* حذف padding اضافی */
+}
+/* هدر پایین */
+.left-panel .bottom-text h2 {
+    font-size: clamp(22px, 2.2vw, 30px); /* اندازه مناسب و ریسپانسیو */
+    font-weight: 700;                    /* کمی بولدتر */
+    margin: 0.2rem 0 0.5rem 0;           /* فاصله از بالا و پایین */
+    line-height: 1.3;
+}
+
+.left-panel .bottom-text p {
+    font-size: clamp(12px, 1.2vw, 16px);  /* سایز کوچک‌تر نسبت به H2 */
+    font-weight: 400;                     /* نازک، بولد نباشه */
+    line-height: 1.4;                     /* فاصله بین خطوط */
+    margin-top: 0.2rem;                   /* فاصله از H2 */
+    white-space: normal;                   /* اجازه شکست خط */
+    word-wrap: break-word;                 /* متن به خط بعدی می‌رود */
+    overflow-wrap: break-word;             /* پشتیبانی بیشتر */
+}
+ 
+/* ======== پنل راست ======== */
+.right-panel {
+  
+ flex: 1;                 /* نسبت جمع و جور */
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 1rem;           /* کاهش فاصله داخلی */
+  display: flex;
+  flex-direction: column;  /* چیدمان عمودی */
+  justify-content: flex-start; 
+  align-items: stretch;
+  gap: 0.5rem;             /* فاصله بین عناصر داخل پنل */
+  max-height: 90vh;        /* کنترل ارتفاع بدون اسکرول */
+  overflow-y: auto;        /* فقط در صورت نیاز اسکرول داخلی */
+  box-sizing: border-box;
+}
+.right-panel .content-wrapper {
+    overflow: visible;          /* محتوا کات نشه */
+    margin-bottom: 1rem;        /* فاصله پایینی */
+}
+.right-panel input,
+.right-panel button,
+.right-panel label,
+.right-panel p {
+  margin: 0.2rem 0;        /* فاصله عمودی کمتر */
+  padding: 0.3rem 0.6rem;  /* اینپوت و دکمه کوچیک‌تر */
+  font-size: 0.8rem;       /* فونت کوچک‌تر */
+  line-height: 1.2;        /* فاصله خطوط کمتر */
+}
+.right-wrapper {
+  display: flex;
+  justify-content:flex-start; 
+  align-items: center;
+  flex:1;
+  margin: 0 auto;
+  margin-right: auto;
+  margin-left: auto;           /* به سمت راست کانتینر جمع میشه */
+  max-width: 380px;            /* همانند پنل راست */
+}
+
+.right-wrapper .right-panel {
+  flex: 1;
+  padding: 4vh 3vw;
+  border-radius: 20px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.brand-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.brand-text {
+    font-family: 'Figtree', sans-serif;
+    font-weight: 650;
+    font-size: clamp(1rem, 1.6vw, 2rem);
+    color: #26203B;
+    position: relative;
+    top: -1rem;
+    left: 1.5rem;
+    display: inline-block;
+
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  background-color: #ECF0FF;
+  border-radius: 6px;
+  flex-shrink: 0;
+  position: relative;
+  justify-content: center;
+  overflow: hidden; /* فقط قسمت داخل مربع دیده شود */
+  transform: translate(0, 75px);
+}
+
+.brand-icon span {
+  font-family: 'Figtree', sans-serif;
+  font-weight: 730;
+  font-size: 48px; /* سایز S */
+  color:#465FF180;
+  position: absolute; /* آزادی حرکت */
+  top: -20px;        /* جابجایی عمودی */
+  left: -17.9px;       /* جابجایی افقی */
+  transform: rotate(-19deg); /* چرخش خلاف عقربه ساعت */
+  line-height: 1;
+}
+/* تب‌ها */
+.right-panel .tabs {
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  filter: saturate(1.05) blur(0.0001px);
+  transform: translateZ(0);
+
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2vh;
+
+  background-color: #ECF0FF;
+  padding: 4px;
+  border-radius: 10px;
+
+  height: 36px;
+  box-sizing: border-box;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.right-panel .tabs::before {
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  content: "";
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;   /* حذف کامل خط قاب */
+}
+.right-panel .brand {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0;
+  color: #26203B;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: normal;
+  margin-top: 5rem;
+}
+.right-panel .tabs button {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  flex: 1;
+
+  font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  border: none;
+  border-radius: 8px;     /* گردی طبیعی و ظریف */
+  background: transparent;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 1;
+
+  transition: all 0.18s ease;
+
+  border-radius: 6px;
+}
+
+.right-panel .tabs button.active {
+  background-color: #465FF1;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0,.08), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.right-panel .tabs button:not(.active) {
+  color: #B0B0B0;               /* متن سفید یا خاکستری روشن */}
+.right-panel .registration-form .field label,
+.right-panel .registration-form .field input,
+.right-panel .registration-form button[type="submit"] {
+    font-size: clamp(12px, 0.85vw, 14px);
+}
+/* ======== المان‌های فرم و تب‌ها ======== */
+.right-panel input,
+.right-panel button[type="submit"],
+.right-panel .tabs button {
+  border-radius: 6px;        /* گرد شدن گوشه‌ها */
+  padding: 0.3rem 0.6rem;      /* فاصله داخلی */
+  font-family: 'Figtree', sans-serif;
+  font-size: clamp(0.6rem, 1vw, 1.5rem); /* سایز فونت ریسپانسیو */
+  border: 1px solid #ccc;    /* حاشیه یکسان */
+  cursor: pointer;
+  transition: all 0.2s ease; /* برای افکت نرم */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  margin: 0.2rem 0;
+  line-height: 1.2;
+  
+}
+.right-panel{
+    width: 700px;
+    max-width: 95%;
+    box-sizing:border-box ;
+      display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* از بالا بچینه */
+    align-items: stretch;        /* پهنای کل پنل */
+    gap: 0.5rem;                 /* فاصله بین عناصر داخل پنل */
+    padding: 1rem;               /* فاصله داخلی کمتر */
+    max-width: 90vh;
+    overflow-y: auto;
+}
+.right-panel .tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px 0.01rem;
+  background-color: #ECF0FF;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.right-panel .tabs button {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  text-align: center;
+  z-index: 1;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  margin: 0;
+}
+.right-panel .tabs button.active {
+  background-color: #465FF1;
+  color: white;
+  
+}
+
+.right-panel button[type="submit"] {
+  background-color: #465FF1;
+  color: #fff;
+  font-weight: 500;
+  height: 44px;
+  width: 100%;
+  margin-top: 0.5rem;          /* فاصله از آخرین فیلد */
+}
+.right-panel .brand-text{
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+/*حاشیه input*/
+.right-panel .registration-form .field input {
+  border: 1px solid rgba(70, 95, 241, 0.4); /* آبی کمرنگ */
+  border-radius: 6px; /* گوشه گرد */
+  padding: 0.5rem;
+  font-family: 'Figtree', sans-serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* تغییر نرم رنگ و سایه */
+  box-shadow: 0 2px 4px rgba(70, 95, 241, 0.1); /* سایه روشن ملایم در حالت عادی */
+}
+
+.right-panel .registration-form .field input:focus {
+  border-color: #465FF1; /* آبی پررنگ هنگام کلیک */
+  outline: none; /* حذف خط پیش‌فرض مرورگر */
+  box-shadow: 0 2px 6px rgba(70, 95, 241, 0.25); /* سایه روشن پررنگ‌تر هنگام فوکوس */
+}
+
+.right-panel .registration-form .field input {
+  border: 1px solid rgba(70, 95, 241, 0.4); /* آبی کمرنگ */
+  border-radius: 6px; /* گوشه گرد */
+  padding: 0.5rem;
+  font-family: 'Figtree', sans-serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* تغییر نرم رنگ و سایه */
+  box-shadow: 0 2px 4px rgba(70, 95, 241, 0.1); /* سایه روشن ملایم در حالت عادی */
+}
+
+.right-panel .registration-form .field input:focus {
+  border-color: #465FF1; /* آبی پررنگ هنگام کلیک */
+  outline: none; /* حذف خط پیش‌فرض مرورگر */
+  box-shadow: 0 2px 6px rgba(70, 95, 241, 0.25); /* سایه روشن پررنگ‌تر هنگام فوکوس */
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between; /* Password سمت چپ، Forgot password سمت راست */
+    align-items: center;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    margin-bottom: 0.25rem; /* فاصله با input */
+}
+
+.password-label span:first-child {
+    font-weight: 500; /* وزن Password */
+}
+
+.forgot-password {
+    font-size: 0.75rem;          /* کوچکتر از Password */
+    color: #9C9AA5;              /* طوسی روشن */
+    cursor: pointer;
+    text-decoration: underline;
+}
+.password-field input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid rgba(70, 95, 241, 0.4);
+    border-radius: 6px;
+    font-family: 'Figtree', sans-serif;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    transition: border-color 0.2s ease;
+}
+
+.password-field input:focus {
+    border-color: #465FF1;
+    outline: none;
+}
+.password-guidelines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem; /* فاصله بین خطوط */
+  margin-top: 0.5rem;
+}
+
+.password-guidelines input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  accent-color: #465ff1;
+  cursor:default;
+  display: none; /* مخفی کردن مربع اصلی */
+  flex-shrink: 0;
+}
+
+.password-guidelines label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: 28px; /* جای تیک */
+  cursor: default;
+  color: #262B3B;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+/* .password-guidelines label::before {
+  content: "✔";             تیک سفارشی 
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0adf9f4;           رنگ تیک آبی 
+  font-size: 16px;
+  opacity: 0;               اول مخفی 
+  transition: opacity 0.2s;
+}
+
+.password-guidelines input[type="checkbox"]:checked + label::before {
+  opacity: 1;              وقتی تیک زده شد ظاهر شود 
+} */
+.password-hints .hint {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;  /* متن ریز */
+  color: #262B3B;
+  margin-bottom: 0.25rem;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.password-hints .hint input {
+  display: none;  /* چک‌باکس اصلی مخفی شود */
+}
+.password-hint {
+  font-size: 0.75rem;
+  color: #9c9aa5;       /* حالت پیش‌فرض طوسی */
+  transition: 0.2s;
+}
+
+.password-hint.valid {
+  color: #2ecc71;       /* سبز */
+}
+
+.password-hint.invalid {
+  color: #e74c3c;       /* قرمز */
+}
+/* مربع سفارشی */
+/* .password-hints .custom-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #262B3B;
+  border-radius: 3px;
+  position: relative; */
+/* } */
+/* .password-hints .hint input[type="checkbox"]{
+  appearance: none;        حذف چک‌باکس پیش‌فرض 
+  -webkit-appearance: none;  برای مرورگرهای WebKit 
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  position: relative;
+
+}
+ تیک سفارشی 
+.password-hints .hint input:checked + .custom-checkbox::after {
+  content: "✔";
+  color: #FF5515;
+  position: absolute;
+  top: -2px;
+  left: 1px;
+  font-size: 14px;
+} */
+
+.password-rules {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.password-rules .rule {
+  display: flex;
+  align-items: center;
+  font-size: 0.7rem;
+  color: #262B3B;
+}
+
+.password-rules .check {
+  color: #9C9AA5;            /* طوسی پیش‌فرض */
+  font-size: 0.9rem;
+  margin-right: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+/* حالت درست */
+.rule.valid .check { color: #2ECC71; }   
+
+/* حالت غلط */
+.rule.invalid .check { color: #E74C3C; } 
+/* .check {
+  color: #9c9aa5;   /* طوسی دیفالت */
+  /* margin-right: 6px;
+  font-weight: 600;
+} */ */
+
+#createBtn {
+  background: #465FF1;          /* رنگ اصلی */
+  opacity: 0.4;                 /* کم‌رنگ پیش‌فرض */
+  pointer-events: none;         /* غیرقابل کلیک */
+  transition: 0.25s ease;
+}
+
+#createBtn.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* فرم */
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  margin-top: 1.2rem;
+}
+.error-text {
+  color: #ff3b3b;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  display: none;
+}
+
+.input-error {
+  border-color: #ff3b3b !important;
+}
+.input-success {
+  border-color: #2ecc71 !important;
+}
+.registration-form .field label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 2rem ;
+  padding-top: 0.8rem;
+}
+
+.registration-form .field input {
+  margin-top: 0.4rem;
+  width: 100%;
+  border: 1px solid #ccc;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 400;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  height: 40px;
+
+}
+
+/* دکمه */
+.registration-form button[type="submit"] {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ccc;  
+  background-color: #465FF1;
+  color: white;
+  width: 100%;
+}
+
+/* متن Terms */
+.right-panel .terms {
+  white-space: nowrap;
+  font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+  text-align: center;
+  margin-top: -1rem;
+}
+.right-panel .terms span{
+    font-weight: 500;
+    color: #000;
+}
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px; /* فاصله بین دکمه و متن */
+}
+
+.right-panel .terms {
+  font-size: 10px;
+  text-align: center;
+  color: #A0A0A0; /* طوسی روشن */
+  line-height: 1.2;
+  margin-top: 24px;
+}
+
+.right-panel .terms span {
+  color: #000000;  /* مشکی */
+  font-weight: 500; /* اگر لازم باشه */
+}
+
+/* ======== ریسپانسیو ======== */
+@media (max-width: 1200px) {
+  .container {
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .right-wrapper {
+    justify-content: center;
+    margin: 3rem auto 0 auto;
+    display: flex;
+  }
+
+  .right-panel {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .left-panel, .right-panel {
+    width: 100%;
+    flex: 1 1 100%;
+    margin-bottom: 1rem;
+  }
+   .right-panel input{
+    height: 35px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+  }
+  .right-panel input,
+  .right-panel button[type="submit"]
+  .right-panel .tabs button {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .right-panel .field input,
+.right-panel .field textarea,
+.right-panel .field select,
+.right-panel button {
+  height: 28px;       /* قبلاً شاید 40px بود */
+  padding: 0.25rem 0.4rem;  /* بالا/پایین و چپ/راست کمتر */
+  font-size: 0.8rem;  /* فونت کوچک‌تر */
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.right-panel {
+  padding-top: 1rem;   /* کمتر کردن فاصله بالا */
+  padding-bottom: 1rem; /* کمتر کردن فاصله پایین */
+  justify-content: flex-start; /* محتوا به بالا بچسبد */
+}
+/* فرم فشرده پنل راست */
+.right-panel input,
+.right-panel select,
+.right-panel textarea,
+.right-panel button {
+  height: 28px;               /* ارتفاع کمتر */
+  padding: 0.2rem 0.35rem;    /* فاصله داخلی کم */
+  font-size: 0.8rem;           /* متن کمی کوچک‌تر */
+  margin-bottom: 0.4rem;       /* فاصله عمودی کمتر */
+  border-radius: 5px;
+  box-sizing: border-box;      /* padding داخل height حساب شود */
+}
+
+/* دکمه‌ها کمی بلندتر */
+.right-panel button {
+  height: 30px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* اگر لازم شد فاصله بین گروه‌ها کم شود */
+.right-panel .field {
+  margin-bottom: 0.6rem;       /* فاصله بین فیلدها */
+}
+}
+.password-field {
+  gap: 0 !important;
+}
+
+.password-field label {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.password-field input {
+  margin-top: 0.4rem !important;
+}
+/* وضعیت فیلدها */
+.input {
+  border: 1px solid #d0d3db;
+  transition: 0.2s;
+}
+
+.input.valid {
+  border-color: #2ecc71;
+}
+
+.input.invalid {
+  border-color: #e74c3c;
+}
+
+/* وضعیت متن راهنما */
+.password-hint {
+  color: #9c9aa5;
+  font-size: 0.75rem;
+  transition: 0.2s;
+}
+
+.password-hint.valid {
+  color: #2ecc71;
+}
+
+.password-hint.invalid {
+  color: #e74c3c;
+}
+
+/* تیک‌ها */
+.check-icon {
+  color: #9c9aa5;
+  transition: 0.2s;
+}
+
+.check-icon.valid {
+  color: #2ecc71;
+}
+
+.check-icon.invalid {
+  color: #e74c3c;
+}
